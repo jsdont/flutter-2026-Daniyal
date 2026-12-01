@@ -7,7 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'user.dart';
 
 class UsersCache {
-  const UsersCache();
+  const UsersCache({this.host = 'jsonplaceholder.typicode.com'});
+  final String host;
+  String get _filename => 'users-${Uri.encodeComponent(host)}.json';
 
   Future<void> save(List<User> users) async {
     final directory = await getApplicationDocumentsDirectory();
@@ -18,7 +20,7 @@ class UsersCache {
         jsonEncode([for (final user in users) user.toJson()]),
         flush: true,
       );
-      await file.rename('${directory.path}/users.json');
+      await file.rename('${directory.path}/$_filename');
     } finally {
       await temporary.delete(recursive: true);
     }
@@ -27,7 +29,7 @@ class UsersCache {
   Future<List<User>?> load() async {
     try {
       final directory = await getApplicationDocumentsDirectory();
-      final file = File('${directory.path}/users.json');
+      final file = File('${directory.path}/$_filename');
       if (!await file.exists()) return null;
       final data = jsonDecode(await file.readAsString()) as List<dynamic>;
       return data
