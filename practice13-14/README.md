@@ -1,0 +1,44 @@
+# Users — Practices 13 and 14
+
+The Practice 12 directory remains the original submission. This continuation contains the architecture/tests submission and the signed Users release.
+
+```sh
+flutter pub get
+flutter run
+flutter run --dart-define=USE_FAKES=true
+flutter run --dart-define-from-file=env/local.json
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+
+Demo sign-in accepts a valid email and a password of eight or more characters. The fake repository serves two users even on the first offline launch. A real build uses JSONPlaceholder and falls back to the last saved list on connection failure. **Settings → About** shows the installed version, environment, host and licences. Only debug builds offer the saved developer host override.
+
+## Ship checklist
+
+- [x] Final application ID and bundle ID: `kz.daniyal.users`.
+- [x] Version bumped from `1.0.0+1` to `1.0.1+2` in `pubspec.yaml`.
+- [x] App name and original adaptive icon: `Users`, `assets/icon.png`.
+- [x] Android 12 splash: `android/app/src/main/res/values-v31/styles.xml`.
+- [x] Analyzer, formatter, ten offline tests and layer checks — output below.
+- [x] No `print()`; diagnostic logging gated by `kDebugMode`.
+- [x] Private environment files and signing material ignored; no signing secrets in history.
+- [x] Camera and Internet declared; camera and photo descriptions in `ios/Runner/Info.plist`.
+- [x] HTTPS API and a ten-second timeout: `core/api/api_client.dart`.
+- [ ] Production APK built from `env/prod.json`.
+- [ ] Obfuscated split APK and matching symbols archived.
+- [ ] APK installed from file on a **physical phone using mobile data**.
+- [ ] First launch, offline launch, denied camera permission and rotation checked.
+- [ ] Installed About screen verified against version and production host.
+
+[Release download](https://github.com/jsdont/flutter-2026-Daniyal/releases/tag/v1.0.1) · [Annotated trace and signing notes](NOTES.md).
+
+## Quality checks
+
+```text
+$ flutter analyze
+No issues found!
+$ dart format .
+Formatted 44 files (0 changed).
+$ flutter test
+00:06 +10: All tests passed!
+$ tool/check_layers.sh
+```

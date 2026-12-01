@@ -8,8 +8,10 @@ enum Reply { books, failure, empty }
 class FakeRepository {
   Reply next = Reply.books;
   Future<List<String>> fetch() async {
+    final reply = next;
+    if (reply == Reply.failure) next = Reply.books;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    return switch (next) {
+    return switch (reply) {
       Reply.books => ['The Hobbit', 'Earthsea'],
       Reply.empty => [],
       Reply.failure => throw StateError('Offline'),
