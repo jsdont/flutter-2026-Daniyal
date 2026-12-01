@@ -2,11 +2,30 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsModel extends ChangeNotifier {
-  SettingsModel(this._prefs, {required this.dark, this.city});
+  SettingsModel(
+    this._prefs, {
+    required this.dark,
+    this.city,
+    required this.host,
+  });
 
   final SharedPreferencesAsync _prefs;
   bool dark;
   String? city;
+  String host;
+  Future<void> setHost(String value) async {
+    if (!kDebugMode || saving || _disposed) return;
+    saving = true;
+    notifyListeners();
+    try {
+      await _prefs.setString('apiHost', value);
+      host = value;
+    } finally {
+      saving = false;
+      if (!_disposed) notifyListeners();
+    }
+  }
+
   bool saving = false;
   bool _disposed = false;
 

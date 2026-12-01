@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/storage/secure_store.dart';
+import 'core/api/api_client.dart';
+import 'core/env.dart';
 import 'features/auth/auth_model.dart';
 import 'features/auth/login_screen.dart';
 import 'features/settings/settings_model.dart';
 import 'features/users/user_repository.dart';
+import 'features/users/fake_user_repository.dart';
+import 'features/users/http_user_repository.dart';
+import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
 
@@ -15,9 +21,11 @@ Future<void> main() async {
   final prefs = SharedPreferencesAsync();
   var dark = false;
   var city = '';
+  var host = Env.host;
   try {
     dark = await prefs.getBool('darkMode') ?? false;
     city = await prefs.getString('cityFilter') ?? '';
+    if (kDebugMode) host = await prefs.getString('apiHost') ?? Env.host;
   } on Exception {
     debugPrint('Saved settings are unavailable. Using defaults.');
   } on TypeError {
@@ -41,6 +49,7 @@ Future<void> main() async {
             prefs,
             dark: dark,
             city: city.isEmpty ? null : city,
+            host: host,
           ),
         ),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
@@ -59,11 +68,16 @@ class App extends StatelessWidget {
     final signedIn = context.watch<AuthModel>().signedIn;
     // A new sign-in starts a new model and navigation stack.
     return ChangeNotifierProvider(
-      key: ValueKey(signedIn),
+      key: ValueKey((signedIn, settings.host)),
       create: (_) {
-        final model = UsersModel(
-          UserRepository.network(context.read<SecureStore>()),
-        );
+        final host = settings.host;
+        final UserRepository repo = Env.useFakes
+            ? FakeUserRepository()
+            : HttpUserRepository.withCache(
+                ApiClient.network(context.read<SecureStore>(), host: host),
+                UsersCache(host: host),
+              );
+        final model = UsersModel(repo);
         if (signedIn) model.load();
         return model;
       },

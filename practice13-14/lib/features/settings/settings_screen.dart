@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
+import '../users/widgets/city_filter.dart';
 import 'settings_model.dart';
+import 'developer_host_tile.dart';
+import 'about_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -44,26 +49,21 @@ class SettingsScreen extends StatelessWidget {
                 ? null
                 : (value) => _save(context, () => settings.setDark(value)),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: DropdownButtonFormField<String>(
-              key: ValueKey(settings.city),
-              initialValue: settings.city ?? '',
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: 'City'),
-              items: [
-                const DropdownMenuItem(value: '', child: Text('All cities')),
-                for (final city in cities)
-                  DropdownMenuItem(value: city, child: Text(city)),
-              ],
-              onChanged: settings.saving
-                  ? null
-                  : (value) => _save(
-                      context,
-                      () => settings.setCity(value == '' ? null : value),
-                    ),
-            ),
+          CityFilter(cities: cities.toSet(), selected: settings.city),
+          ListTile(
+            title: const Text('About'),
+            onTap: () async {
+              final info = await PackageInfo.fromPlatform();
+              if (!context.mounted) return;
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => AboutScreen(info: info, host: settings.host),
+                ),
+              );
+            },
           ),
+          if (kDebugMode) const DeveloperHostTile(),
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
