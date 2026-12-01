@@ -27,16 +27,22 @@ Future<void> main() async {
     city = await prefs.getString('cityFilter') ?? '';
     if (kDebugMode) host = await prefs.getString('apiHost') ?? Env.host;
   } on Exception {
-    debugPrint('Saved settings are unavailable. Using defaults.');
+    if (kDebugMode) {
+      debugPrint('Saved settings are unavailable. Using defaults.');
+    }
   } on TypeError {
-    debugPrint('Saved settings have an invalid type. Using defaults.');
+    if (kDebugMode) {
+      debugPrint('Saved settings have an invalid type. Using defaults.');
+    }
   }
   const store = SecureStore();
   String? token;
   try {
     token = await store.readToken();
   } on Exception {
-    debugPrint('Saved sign-in is unavailable. Please sign in again.');
+    if (kDebugMode) {
+      debugPrint('Saved sign-in is unavailable. Please sign in again.');
+    }
   }
 
   runApp(
@@ -73,7 +79,7 @@ class App extends StatelessWidget {
         final host = settings.host;
         final UserRepository repo = Env.useFakes
             ? FakeUserRepository()
-            : HttpUserRepository.withCache(
+            : HttpUserRepository(
                 ApiClient.network(context.read<SecureStore>(), host: host),
                 UsersCache(host: host),
               );

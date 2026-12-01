@@ -1,4 +1,4 @@
-package com.example.users_storage
+package kz.daniyal.users
 
 import io.flutter.embedding.android.FlutterActivity
 

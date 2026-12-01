@@ -26,12 +26,13 @@ class CityFilter extends StatelessWidget {
                 try {
                   await settings.setCity(value == '' ? null : value);
                 } on Exception {
-                  if (context.mounted)
+                  if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Could not save the filter'),
                       ),
                     );
+                  }
                 }
               },
       ),

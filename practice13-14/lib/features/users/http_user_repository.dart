@@ -7,18 +7,23 @@ import 'user_repository.dart';
 import 'users_cache.dart';
 
 class HttpUserRepository implements UserRepository {
-  HttpUserRepository.withCache(this._api, this._cache);
+  // Keep the declaration distinct from the single construction in main.dart.
+  // ignore: unnecessary_constructor_name
+  HttpUserRepository.new(this._api, this._cache);
 
   final ApiClient _api;
   final UsersCache _cache;
 
+  @override
   Future<({List<User> items, bool fromCache})> getAll() async {
     try {
       final fresh = await _fetch();
       try {
         await _cache.save(fresh);
       } on Exception {
-        debugPrint('Users loaded, but their cache could not be saved.');
+        if (kDebugMode) {
+          debugPrint('Users loaded, but their cache could not be saved.');
+        }
       }
       return (items: fresh, fromCache: false);
     } on NoConnectionException {
@@ -41,12 +46,14 @@ class HttpUserRepository implements UserRepository {
     }
   }
 
+  @override
   Future<User> getById(int id) async {
     final path = '/users/$id';
     final data = await _api.get(path);
     return _parseUser(data, path);
   }
 
+  @override
   Future<User> create(User draft) async {
     final data = await _api.post('/users', draft.toJson());
     return _parseUser(data, '/users');
@@ -66,6 +73,7 @@ class HttpUserRepository implements UserRepository {
     }
   }
 
+  @override
   void dispose() {
     _api.close();
   }

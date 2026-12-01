@@ -36,10 +36,10 @@ class UsersCache {
           .map((item) => User.fromJson(item as Map<String, dynamic>))
           .toList();
     } on Exception {
-      debugPrint('Saved users could not be read.');
+      if (kDebugMode) debugPrint('Saved users could not be read.');
       return null;
     } on TypeError {
-      debugPrint('Saved users have an invalid format.');
+      if (kDebugMode) debugPrint('Saved users have an invalid format.');
       return null;
     }
   }

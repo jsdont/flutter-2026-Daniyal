@@ -38,8 +38,9 @@ class DeveloperHostTile extends StatelessWidget {
               ),
               FilledButton(
                 onPressed: () {
-                  if (key.currentState!.validate())
+                  if (key.currentState!.validate()) {
                     Navigator.pop(dialog, value);
+                  }
                 },
                 child: const Text('Apply'),
               ),
@@ -50,10 +51,11 @@ class DeveloperHostTile extends StatelessWidget {
         try {
           await model.setHost(host);
         } on Exception {
-          if (context.mounted)
+          if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Could not save the host')),
             );
+          }
         }
       },
     );

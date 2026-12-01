@@ -17,11 +17,10 @@ class _NoToken extends Fake implements SecureStore {
 }
 
 void main() {
-  HttpUserRepository repo(MockClientHandler reply) =>
-      HttpUserRepository.withCache(
-        ApiClient(MockClient(reply), _NoToken()),
-        const UsersCache(),
-      );
+  HttpUserRepository repo(MockClientHandler reply) => HttpUserRepository(
+    ApiClient(MockClient(reply), _NoToken()),
+    const UsersCache(),
+  );
   for (final (status, match) in [
     (404, isA<NotFoundException>()),
     (500, isA<ServerException>()),
