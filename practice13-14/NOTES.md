@@ -38,6 +38,8 @@ It has a name in DevTools and can be pumped independently in a widget test.
 
 The upload keystore is outside this repository and `android/key.properties` is local. The certificate below is public; a certificate alone cannot sign an update. Per-build symbols are archived with the APK: `flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols`.
 
+Installed the matching x86_64 release split from its APK on an Android emulator. Sign-in opened the live directory; airplane mode plus force-stop/relaunch restored the list with “Saved data — no connection”. Denying the system camera prompt and rotating left the Profile screen usable. [About](docs/about-emulator.png) identifies this as the production release. Installation on a physical phone over mobile data and its screenshot are still outstanding.
+
 ## Signed arm64 APK
 
 ```text

@@ -26,10 +26,10 @@ Demo sign-in accepts a valid email and a password of eight or more characters. T
 - [x] Production APK built from `env/prod.json` — `1.0.1+2`; certificate and APK hash in `NOTES.md`.
 - [x] Obfuscated arm64 APK and matching `symbols/` archived in `releases/1.0.1+2/` (outside git).
 - [ ] APK installed from file on a **physical phone using mobile data**.
-- [ ] First launch, offline launch, denied camera permission and rotation checked.
-- [ ] Installed About screen verified against version and production host.
+- [x] Android emulator: first sign-in loaded Leanne Graham; after a force-stop in airplane mode the saved list returned; denying the camera request and rotating kept Profile open.
+- [x] Installed About screen: `1.0.1 (2)` · `release` · `prod` · `jsonplaceholder.typicode.com` — [Android emulator capture](docs/about-emulator.png).
 
-[Release download](https://github.com/jsdont/flutter-2026-Daniyal/releases/tag/v1.0.1) · [Annotated trace and signing notes](NOTES.md).
+[Release download](https://github.com/jsdont/flutter-2026-Daniyal/releases/tag/v1.0.1) · [Release page screenshot](screenshot_release_page.png) · [Annotated trace and signing notes](NOTES.md).
 
 ## Quality checks
 
