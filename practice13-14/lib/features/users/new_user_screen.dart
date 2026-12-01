@@ -66,6 +66,11 @@ class _NewUserScreenState extends State<NewUserScreen> {
     super.dispose();
   }
 
+  String? _validateEmail(String? value) {
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value?.trim() ?? '')
+        ? null : 'Enter a valid email';
+  }
+
   @override
   Widget build(BuildContext context) {
     final model = context.watch<UsersModel>();
@@ -103,14 +108,7 @@ class _NewUserScreenState extends State<NewUserScreen> {
                 enabled: !busy,
                 decoration: const InputDecoration(labelText: 'Email'),
                 keyboardType: TextInputType.emailAddress,
-                validator: (value) {
-                  if (value == null ||
-                      !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
-                          .hasMatch(value.trim())) {
-                    return 'Enter a valid email';
-                  }
-                  return null;
-                },
+                validator: _validateEmail,
               ),
               const SizedBox(height: 24),
               FilledButton(

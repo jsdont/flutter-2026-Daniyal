@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/storage/secure_store.dart';
 import 'user.dart';
+import 'widgets/company_details.dart';
 
 class UserDetailScreen extends StatelessWidget {
   const UserDetailScreen({super.key, required this.user});
@@ -103,18 +104,7 @@ class UserDetailScreen extends StatelessWidget {
             title: const Text('Coordinates'),
             subtitle: Text('${user.address.geo.lat}, ${user.address.geo.lng}'),
           ),
-          ListTile(
-            title: const Text('Company'),
-            subtitle: Text(user.company.name),
-          ),
-          ListTile(
-            title: const Text('Catch phrase'),
-            subtitle: Text(user.company.catchPhrase),
-          ),
-          ListTile(
-            title: const Text('Business'),
-            subtitle: Text(user.company.bs),
-          ),
+          CompanyDetails(user: user),
           if (kDebugMode)
             ListTile(
               leading: const Icon(Icons.copy),
