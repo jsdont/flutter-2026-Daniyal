@@ -23,8 +23,8 @@ Demo sign-in accepts a valid email and a password of eight or more characters. T
 - [x] Private environment files and signing material ignored; no signing secrets in history.
 - [x] Camera and Internet declared; camera and photo descriptions in `ios/Runner/Info.plist`.
 - [x] HTTPS API and a ten-second timeout: `core/api/api_client.dart`.
-- [ ] Production APK built from `env/prod.json`.
-- [ ] Obfuscated split APK and matching symbols archived.
+- [x] Production APK built from `env/prod.json` — `1.0.1+2`; certificate and APK hash in `NOTES.md`.
+- [x] Obfuscated arm64 APK and matching `symbols/` archived in `releases/1.0.1+2/` (outside git).
 - [ ] APK installed from file on a **physical phone using mobile data**.
 - [ ] First launch, offline launch, denied camera permission and rotation checked.
 - [ ] Installed About screen verified against version and production host.
