@@ -1,6 +1,6 @@
-# Users — Practices 13 and 14
+# Practice 14 — Ship It
 
-The Practice 12 directory remains the original submission. This continuation contains the architecture/tests submission and the signed Users release.
+The release submission for Users: version `1.0.1+2`, build-time environments, About, adaptive icons, native splash and the signed Android APK.
 
 ```sh
 flutter pub get
@@ -29,7 +29,7 @@ Demo sign-in accepts a valid email and a password of eight or more characters. T
 - [x] Android emulator: first sign-in loaded Leanne Graham; after a force-stop in airplane mode the saved list returned; denying the camera request and rotating kept Profile open.
 - [x] Installed About screen: `1.0.1 (2)` · `release` · `prod` · `jsonplaceholder.typicode.com` — [Android emulator capture](docs/about-emulator.png).
 
-[Release download](https://github.com/jsdont/flutter-2026-Daniyal/releases/tag/v1.0.1) · [Release page screenshot](screenshot_release_page.png) · [Annotated trace and signing notes](NOTES.md).
+[Release download](https://github.com/jsdont/flutter-2026-Daniyal/releases/tag/v1.0.1) · [Release page screenshot](screenshot_release_page.png) · [Signing notes and certificate](NOTES.md).
 
 ## Quality checks
 
