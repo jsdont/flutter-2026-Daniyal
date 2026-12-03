@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'features/auth/login_screen.dart';
 import 'features/settings/settings_model.dart';
+// import 'features/users/fake_user_repository.dart';
+import 'features/users/http_user_repository.dart';
 import 'features/users/user_repository.dart';
+import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
 
@@ -60,10 +64,13 @@ class App extends StatelessWidget {
     // A new sign-in starts a new model and navigation stack.
     return ChangeNotifierProvider(
       key: ValueKey(signedIn),
-      create: (_) {
-        final model = UsersModel(
-          UserRepository.network(context.read<SecureStore>()),
+      create: (context) {
+        // final UserRepository repo = FakeUserRepository();
+        final UserRepository repo = HttpUserRepository(
+          ApiClient.network(context.read<SecureStore>()),
+          const UsersCache(),
         );
+        final model = UsersModel(repo);
         if (signedIn) model.load();
         return model;
       },
