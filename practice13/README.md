@@ -1,8 +1,10 @@
-# Practice 13 — Where Things Go
+# Практика 13 — список пользователей
 
-A Flutter directory of JSONPlaceholder users. Screens observe `UsersModel`; the model depends on the `UserRepository` interface. The HTTP implementation handles network responses and the offline cache. The fake returns two users or a controlled connection failure.
+Users загружает пользователей из JSONPlaceholder. Если интернет пропал, приложение показывает сохранённый список. Если список ещё не загружали, появляется кнопка **Retry**.
 
-## Run
+Экран получает список через `UsersModel`. Для проверки без сети в модель можно передать `FakeUserRepository`: он вернёт двух пользователей или ошибку соединения. [Тесты](test/features/users/) · [Разбор ошибки в поле `lat`](NOTES.md).
+
+## Запуск
 
 ```sh
 cd practice13
@@ -10,16 +12,15 @@ flutter pub get
 flutter run
 ```
 
-Sign in with any valid email and a password of at least eight characters. To try the fake on a first launch without a network, uncomment its import and the `FakeUserRepository()` assignment in `lib/main.dart`, and comment out the HTTP assignment there.
+Для входа подойдёт, например, `student@example.org` и пароль `practice13`. Для демо без сети в [`lib/main.dart`](lib/main.dart) можно выбрать `FakeUserRepository` по комментариям в коде.
 
-## What to check
+## Скриншоты
 
-- [`lib/features/users/`](lib/features/users/) — the repository interface, real and fake implementations, model and extracted list widgets.
-- [`test/features/users/`](test/features/users/) — JSON parsing, status and socket errors, model state, and the widget test that presses Retry.
-- [`NOTES.md`](NOTES.md) — the annotated malformed-latitude stack trace, with the exact command to reproduce it.
-- [`tool/check_layers.sh`](tool/check_layers.sh) — detects misplaced HTTP or Material imports; on Windows, run it in Git Bash.
+При первом запуске без интернета на Android-эмуляторе появился экран **No connection**. После включения сети и нажатия **Retry** загрузился список пользователей.
 
-## Quality checks
+<img src="docs/offline.png" alt="Сообщение No connection и кнопка Retry" width="260"> <img src="docs/users.png" alt="Список пользователей с фильтром по городу после Retry" width="260">
+
+## Проверка
 
 ```text
 $ flutter analyze --no-pub
@@ -27,6 +28,6 @@ No issues found!
 $ dart format .
 Formatted 41 files (0 changed).
 $ flutter test --no-pub
-00:01 +10: All tests passed!
+00:00 +10: All tests passed!
 $ tool/check_layers.sh
 ```
