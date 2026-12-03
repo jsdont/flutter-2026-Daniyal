@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-class StatusView extends StatelessWidget {
-  const StatusView({super.key, required this.message, this.onRetry});
+import '../../../core/api/api_exception.dart';
 
-  final String message;
-  final VoidCallback? onRetry;
+class StatusView extends StatelessWidget {
+  const StatusView({super.key, required this.error, required this.onRetry});
+
+  final ApiException error;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -14,11 +16,15 @@ class StatusView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(message, textAlign: TextAlign.center),
-            if (onRetry != null) ...[
-              const SizedBox(height: 16),
-              FilledButton(onPressed: onRetry, child: const Text('Retry')),
-            ],
+            Text(switch (error) {
+              NoConnectionException() => 'No connection',
+              ServerException(:final status) => 'Server error ($status)',
+              NotFoundException() => 'Users not found',
+              UnauthorizedException() => 'Please sign in again',
+              BadResponseException() => 'Could not read the server response',
+            }, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: onRetry, child: const Text('Retry')),
           ],
         ),
       ),

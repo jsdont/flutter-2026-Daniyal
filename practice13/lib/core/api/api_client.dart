@@ -18,7 +18,8 @@ class ApiClient {
   });
 
   final http.Client _client;
-  factory ApiClient.network(SecureStore store) => ApiClient(http.Client(), store);
+  factory ApiClient.network(SecureStore store) =>
+      ApiClient(http.Client(), store);
   final SecureStore _store;
   final String host;
 
